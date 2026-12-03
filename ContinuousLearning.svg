@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1000" viewBox="0 0 1900 1000">
+  <title>ContinuousLearning: architecture overview</title>
+  <desc>Byte-level architecture: a growable multi-scale convolution stem, boundary predictor, BigBird sparse attention, growable backbone and modality decoders, with two-level routing, function-preserving growth and a training curriculum.</desc>
+
+  <style>
+    text { font-family: 'Times New Roman', Times, 'SimSun', 'Songti SC', 'Noto Serif SC', 'Liberation Serif', serif; fill: #111111; }
+    .sub { font-size: 13.5px; fill: #555555; }
+    .sub-i { font-size: 13.5px; fill: #555555; font-style: italic; }
+    .cap { font-size: 13.5px; fill: #555555; }
+    .cap-i { font-size: 13.5px; fill: #777777; font-style: italic; }
+    .label { font-size: 15px; }
+    .formula { font-size: 15px; font-style: italic; }
+    .title { font-size: 26px; }
+    .panel-title { font-size: 19px; }
+    .box-title { font-size: 19px; }
+  </style>
+
+  <rect x="0" y="0" width="1900" height="1000" fill="#ffffff"/>
+
+  <!-- ============ header ============ -->
+  <text x="80" y="76" class="title">ContinuousLearning</text>
+  <text x="80" y="99" class="sub">字节级架构：先长出局部性，再把全局交给稀疏注意力</text>
+  <text x="1820" y="76" text-anchor="end" class="cap-i">architecture overview · not to scale</text>
+
+  <!-- ============ main pipeline ============ -->
+  <text x="80" y="192" font-size="19">字节流</text>
+  <text x="80" y="212" class="sub">UTF-8 · PCM</text>
+  <text x="80" y="229" class="sub">RGB · 混合</text>
+
+  <line x1="145" y1="198" x2="187" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="195,198 186,193.7 186,202.3" fill="#111111"/>
+
+  <g>
+    <rect x="195" y="150" width="270" height="96" rx="7" fill="#f8dcdc" stroke="#333333" stroke-width="1.3"/>
+    <text x="330" y="184" text-anchor="middle" class="box-title">多尺度卷积 Stem</text>
+    <text x="330" y="207" text-anchor="middle" class="sub">K=8 固定核 · 尺度 2^n−1</text>
+    <text x="330" y="224" text-anchor="middle" class="sub">两级路由 size → expert</text>
+  </g>
+  <line x1="465" y1="198" x2="497" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="505,198 496,193.7 496,202.3" fill="#111111"/>
+
+  <g>
+    <rect x="505" y="150" width="270" height="96" rx="7" fill="#f3f2c6" stroke="#333333" stroke-width="1.3"/>
+    <text x="640" y="184" text-anchor="middle" class="box-title">分块器</text>
+    <text x="640" y="207" text-anchor="middle" class="sub">H-Net 式边界预测</text>
+    <text x="640" y="224" text-anchor="middle" class="sub">变长 chunk · chunk 级路由</text>
+  </g>
+  <line x1="775" y1="198" x2="807" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="815,198 806,193.7 806,202.3" fill="#111111"/>
+
+  <g>
+    <rect x="815" y="150" width="270" height="96" rx="7" fill="#fde3c4" stroke="#333333" stroke-width="1.3"/>
+    <text x="950" y="184" text-anchor="middle" class="box-title">BigBird 稀疏注意力</text>
+    <text x="950" y="207" text-anchor="middle" class="sub">window + random 1–5% + hub</text>
+    <text x="950" y="224" text-anchor="middle" class="sub">固定 seed · 块稀疏</text>
+  </g>
+  <line x1="1085" y1="198" x2="1117" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="1125,198 1116,193.7 1116,202.3" fill="#111111"/>
+
+  <g>
+    <rect x="1125" y="150" width="270" height="96" rx="7" fill="#cfe6f3" stroke="#333333" stroke-width="1.3"/>
+    <text x="1260" y="184" text-anchor="middle" class="box-title">可生长主干</text>
+    <text x="1260" y="207" text-anchor="middle" class="sub">FFN → 局部卷积</text>
+    <text x="1260" y="224" text-anchor="middle" class="sub">stride=1 · 逐级生长</text>
+  </g>
+  <line x1="1395" y1="198" x2="1427" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="1435,198 1426,193.7 1426,202.3" fill="#111111"/>
+
+  <g>
+    <rect x="1435" y="150" width="270" height="96" rx="7" fill="#e2e0f1" stroke="#333333" stroke-width="1.3"/>
+    <text x="1570" y="184" text-anchor="middle" class="box-title">模态解码器</text>
+    <text x="1570" y="207" text-anchor="middle" class="sub">codec / 扩散头 / TTS</text>
+    <text x="1570" y="224" text-anchor="middle" class="sub">统一学习式解码</text>
+  </g>
+  <line x1="1705" y1="198" x2="1712" y2="198" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="1720,198 1711,193.7 1711,202.3" fill="#111111"/>
+
+  <text x="1820" y="192" text-anchor="end" font-size="19">输出</text>
+  <text x="1820" y="212" text-anchor="end" class="sub">文本 · 音频</text>
+  <text x="1820" y="229" text-anchor="end" class="sub">图像</text>
+
+  <!-- ============ panel 1: scales and routing ============ -->
+  <rect x="80" y="320" width="550" height="570" rx="12" fill="#f2f2f2" stroke="#333333" stroke-width="1.4"/>
+  <text x="108" y="358" class="panel-title">尺度与两级路由</text>
+  <text x="108" y="380" class="sub-i">two-level routing: how far, then what pattern</text>
+
+  <text x="108" y="425" class="label">尺度 2^n−1（K = 8 固定）</text>
+  <g>
+    <rect x="108" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="131" y="460" text-anchor="middle" font-size="19">1</text>
+    <rect x="164" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="187" y="460" text-anchor="middle" font-size="19">3</text>
+    <rect x="220" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="243" y="460" text-anchor="middle" font-size="19">7</text>
+    <rect x="276" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="299" y="460" text-anchor="middle" font-size="19">15</text>
+    <rect x="332" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="355" y="460" text-anchor="middle" font-size="19">31</text>
+    <rect x="388" y="438" width="46" height="30" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/><text x="411" y="460" text-anchor="middle" font-size="19">63</text>
+  </g>
+  <text x="108" y="490" class="cap">路由粒度：chunk 级，不是字节级</text>
+
+  <text x="108" y="530" class="label">两级路由：条件化因子分解</text>
+  <rect x="108" y="548" width="86" height="52" rx="7" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+  <text x="151" y="580" text-anchor="middle" font-size="19">chunk</text>
+  <line x1="194" y1="574" x2="218" y2="574" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="226,574 217,569.7 217,578.3" fill="#111111"/>
+  <rect x="226" y="548" width="150" height="52" rx="7" fill="#f8dcdc" stroke="#333333" stroke-width="1.3"/>
+  <text x="301" y="572" text-anchor="middle" font-size="19">Size Router</text>
+  <text x="301" y="590" text-anchor="middle" class="sub-i">硬 top-1</text>
+  <line x1="376" y1="574" x2="400" y2="574" stroke="#111111" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="408,574 399,569.7 399,578.3" fill="#111111"/>
+  <rect x="408" y="548" width="160" height="52" rx="7" fill="#e2e0f1" stroke="#333333" stroke-width="1.3"/>
+  <text x="488" y="572" text-anchor="middle" font-size="19">Expert Router</text>
+  <text x="488" y="590" text-anchor="middle" class="sub-i">soft top-2 · 条件化</text>
+
+  <text x="108" y="630" class="cap">Expert Router 条件于 Size Router；否则两级塌缩为秩-1</text>
+  <text x="108" y="660" class="cap">组合空间 K·E → K + E，联合分布精确</text>
+  <text x="108" y="700" class="cap">固定 K：batch 不 ragged、延迟可预测、避开结构搜索</text>
+  <text x="108" y="740" class="cap">生长 = 路由加一行 + 新专家池复制旧池</text>
+  <text x="108" y="780" class="cap-i">路由的收益来自计算选择，而不是结构自适应</text>
+
+  <!-- ============ panel 2: function-preserving growth ============ -->
+  <rect x="675" y="320" width="550" height="570" rx="12" fill="#f2f2f2" stroke="#333333" stroke-width="1.4"/>
+  <text x="703" y="358" class="panel-title">函数保持生长</text>
+  <text x="703" y="380" class="sub-i">function-preserving morphism · L → 2L+1</text>
+
+  <text x="703" y="425" class="label">旧核 L = 3</text>
+  <g>
+    <rect x="891" y="438" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <rect x="932" y="438" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <rect x="973" y="438" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <text x="909" y="461">w0</text><text x="950" y="461">w1</text><text x="991" y="461">w2</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.6" stroke-linecap="round">
+    <line x1="909" y1="478" x2="909" y2="525"/>
+    <line x1="950" y1="478" x2="950" y2="525"/>
+    <line x1="991" y1="478" x2="991" y2="525"/>
+  </g>
+  <g fill="#111111">
+    <polygon points="909,534 904.7,525 913.3,525"/>
+    <polygon points="950,534 945.7,525 954.3,525"/>
+    <polygon points="991,534 986.7,525 995.3,525"/>
+  </g>
+
+  <text x="703" y="520" class="label">新核 2L+1 = 7</text>
+  <g>
+    <rect x="809" y="534" width="36" height="36" rx="5" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/>
+    <rect x="850" y="534" width="36" height="36" rx="5" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/>
+    <rect x="891" y="534" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <rect x="932" y="534" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <rect x="973" y="534" width="36" height="36" rx="5" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <rect x="1014" y="534" width="36" height="36" rx="5" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/>
+    <rect x="1055" y="534" width="36" height="36" rx="5" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/>
+  </g>
+
+  <rect x="703" y="590" width="10" height="10" fill="#cfe6f3" stroke="#333333" stroke-width="1"/>
+  <text x="719" y="600" class="cap">中心复制（逐位）</text>
+  <rect x="850" y="590" width="10" height="10" fill="#f3f2c6" stroke="#333333" stroke-width="1"/>
+  <text x="866" y="600" class="cap">外围 N(0,(ασ)²) 小方差</text>
+
+  <text x="703" y="645" class="formula">W_new[center] = W_old</text>
+  <text x="703" y="667" class="formula">W_new[outer] ~ N(0, (ασ)²)</text>
+  <text x="703" y="689" class="formula">f_new(x) ≡ f_old(x)</text>
+
+  <text x="703" y="725" class="cap">α = 0.05–0.1，扰动比 α√2；外围零均值</text>
+  <text x="703" y="747" class="cap">只对 stride=1；新尺寸 = 路由 + 新专家池</text>
+  <text x="703" y="780" class="cap-i">初始化为 no-op：输出逐位相同（含边界），loss 连续</text>
+
+  <!-- ============ panel 3: curriculum ============ -->
+  <rect x="1270" y="320" width="550" height="570" rx="12" fill="#f2f2f2" stroke="#333333" stroke-width="1.4"/>
+  <text x="1298" y="358" class="panel-title">训练课程</text>
+  <text x="1298" y="380" class="sub-i">curriculum: inject locality over distance</text>
+
+  <g>
+    <rect x="1298" y="400" width="84" height="26" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.2"/>
+    <text x="1340" y="418" text-anchor="middle" font-size="15">Phase 0</text>
+    <text x="1395" y="418" font-size="15">k = 1（纯 Transformer / FFN）</text>
+    <text x="1395" y="436" class="sub">内容寻址 · 世界知识 · 通道混合</text>
+
+    <rect x="1298" y="450" width="84" height="26" rx="6" fill="#d5ebd7" stroke="#333333" stroke-width="1.2"/>
+    <text x="1340" y="468" text-anchor="middle" font-size="15">Phase 1</text>
+    <text x="1395" y="468" font-size="15">k = 3 → 7 → 15 → 31 → 63</text>
+    <text x="1395" y="486" class="sub">逐级注入局部归纳偏置</text>
+
+    <rect x="1298" y="500" width="84" height="26" rx="6" fill="#cfe6f3" stroke="#333333" stroke-width="1.2"/>
+    <text x="1340" y="518" text-anchor="middle" font-size="15">Phase 2</text>
+    <text x="1395" y="518" font-size="15">k ≈ 32–64 停止生长</text>
+    <text x="1395" y="536" class="sub">全局交给稀疏注意力</text>
+
+    <rect x="1298" y="550" width="84" height="26" rx="6" fill="#e2e0f1" stroke="#333333" stroke-width="1.2"/>
+    <text x="1340" y="568" text-anchor="middle" font-size="15">Phase 3</text>
+    <text x="1395" y="568" font-size="15">BigBird 扩展</text>
+    <text x="1395" y="586" class="sub">hub 优先，随机边次之</text>
+  </g>
+
+  <rect x="1298" y="620" width="490" height="140" rx="7" fill="#fbfbfb" stroke="#9a9a9a" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="1314" y="646" font-size="15">生长触发（三者同时满足）</text>
+  <g>
+    <rect x="1314" y="662" width="150" height="28" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.1"/>
+    <text x="1389" y="681" text-anchor="middle" class="cap">验证 loss 平台</text>
+    <rect x="1474" y="662" width="110" height="28" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.1"/>
+    <text x="1529" y="681" text-anchor="middle" class="cap">路由饱和</text>
+    <rect x="1594" y="662" width="140" height="28" rx="6" fill="#f3f2c6" stroke="#333333" stroke-width="1.1"/>
+    <text x="1664" y="681" text-anchor="middle" class="cap">新模态数据到达</text>
+  </g>
+  <text x="1314" y="716" class="cap">任一不满足 → 继续训练</text>
+  <text x="1314" y="738" class="cap">错开阶段：不同时做卷积生长与注意力扩展</text>
+
+  <text x="1298" y="790" class="cap-i">Phase 1 每级小幅函数保持，尺度逐级长大</text>
+
+  <!-- ============ footer ============ -->
+  <text x="80" y="945" class="cap">小世界视角：多尺度卷积 = 环状格点（高聚类） · BigBird 随机边 = 重连（短直径） · 可生长 = 自适应半径。</text>
+</svg>
