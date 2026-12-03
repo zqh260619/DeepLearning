@@ -3,6 +3,73 @@
 
 namespace LinearAlgebra
 {
+	Matrix Matrix::calculate(func_type func) const
+	{
+		Matrix result(rows_, cols_);
+
+		for (size_t i = 0; i < this->size_; ++i)
+		{
+			result.data_[i] = func(this->data_[i]);
+		}
+		return result;
+	}
+
+	void Matrix::set_random_normal(float mu, float sigma, std::mt19937& gen)
+	{
+		std::normal_distribution<float> dist(mu, sigma);
+
+		for (auto& i : data_)
+		{
+			i = dist(gen);
+		}
+	}
+
+	void Matrix::set_random_uniform(float min, float max, std::mt19937& gen)
+	{
+		std::uniform_real_distribution<float> dist(min, max);
+
+		for (auto& i : data_)
+		{
+			i = dist(gen);
+		}
+	}
+
+	Matrix Matrix::operator+(const Matrix& other) const
+	{
+		if (this->rows_ != other.rows_ || this->cols_ != other.cols_)
+		{
+			throw std::invalid_argument("Incompatible matrix dimensions");
+		}
+
+		Matrix result(rows_, cols_);
+
+		for (size_t i = 0; i < this->size_; ++i)
+		{
+			result.data_[i] = this->data_[i] + other.data_[i];
+		}
+		return result;
+	}
+
+	Matrix Matrix::operator-() const
+	{
+		Matrix result(rows_, cols_);
+		for (size_t i = 0; i < this->size_; ++i)
+		{
+			result.data_[i] = -this->data_[i];
+		}
+		return result;
+	}
+
+	Matrix Matrix::operator*(float scalar) const
+	{
+		Matrix result(rows_, cols_);
+		for (size_t i = 0; i < this->size_; ++i)
+		{
+			result.data_[i] = this->data_[i] * scalar;
+		}
+		return result;
+	}
+
 	Matrix Matrix::operator*(const Matrix& other) const
 	{
 		if (this->cols_ != other.rows_)
