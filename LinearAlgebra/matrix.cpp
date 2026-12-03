@@ -107,4 +107,16 @@ namespace LinearAlgebra
 		return result;
 	}
 
+	Matrix Matrix::hadamard(const Matrix& other) const
+	{
+		if (this->rows_ != other.rows_ || this->cols_ != other.cols_)
+			throw std::invalid_argument("Incompatible matrix dimensions for Hadamard product");
+		Matrix result(rows_, cols_);
+		for (size_t i = 0; i < this->size_; ++i)
+		{
+			result.data_[i] = this->data_[i] * other.data_[i];
+		}
+		return result;
+	}
+
 }

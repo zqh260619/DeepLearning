@@ -31,6 +31,7 @@ namespace LinearAlgebra
 		size_t rows() const { return rows_; }
 		size_t cols() const { return cols_; }
 		Matrix transpose() const;
+		Matrix hadamard(const Matrix& other) const;
 
 		Matrix operator+(const Matrix& other) const;
 		Matrix operator-() const;
