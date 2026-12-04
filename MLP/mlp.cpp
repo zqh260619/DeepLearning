@@ -128,4 +128,9 @@ namespace MLP
 		return layers[num_layers - 1];
 	}
 
+	void mlp::backward(const Matrix& output, const Matrix& target, float learning_rate)
+	{
+
+	}
+
 }
