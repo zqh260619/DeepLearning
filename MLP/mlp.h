@@ -13,6 +13,8 @@ namespace MLP
 {
 	using LinearAlgebra::Matrix;
 	using func_type = float(*)(float);
+	using matrix_func_type = float(*)(const Matrix&, const Matrix&);
+	using d_matrix_func_type = Matrix(*)(const Matrix&, const Matrix&);
 
 	struct ActFn
 	{
@@ -26,6 +28,15 @@ namespace MLP
 
 	extern const ActFn relu_fn;
 	extern const ActFn sigmoid_fn;
+
+	struct LossFN
+	{
+		matrix_func_type f = nullptr;
+		d_matrix_func_type df = nullptr;
+
+		float operator()(const Matrix& pred,const Matrix& target) const { return f(pred,target); }
+		Matrix grad(const Matrix& pred, const Matrix& target) const { return df(pred,target); }
+	};
 
 	//class layer
 	//{
@@ -50,6 +61,7 @@ namespace MLP
 		void set_values(distribution_type dist_type, initialization_type init_type);
 		const Matrix& forward(const Matrix& input);
 		void backward(const Matrix& output, const Matrix& target, float learning_rate);
+		float loss(const Matrix& output, const Matrix& target, LossFN loss_fn) const;
 
 	private:
 		std::vector<Matrix> weights;

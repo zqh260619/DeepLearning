@@ -133,4 +133,9 @@ namespace MLP
 
 	}
 
+	float mlp::loss(const Matrix& output, const Matrix& target, LossFN loss_fn) const
+	{
+		return loss_fn(output, target);
+	}
+
 }
