@@ -38,6 +38,8 @@ namespace MLP
 		Matrix grad(const Matrix& pred, const Matrix& target) const { return df(pred,target); }
 	};
 
+	extern const LossFN cross_entropy;
+
 	//class layer
 	//{
 	//public:

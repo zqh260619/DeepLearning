@@ -23,6 +23,24 @@ namespace MLP
 			return x > 0.0f ? 1.0f : 0.0f;
 		}
 
+		float cross_entropy_loss(const Matrix& pred, const Matrix& target)
+		{
+			if (pred.rows() != target.rows() || pred.cols() != target.cols())
+			{
+				throw std::invalid_argument("Predicted and target matrices must have the same dimensions");
+			}
+			float loss = 0.0f;
+			for (std::size_t i = 0; i < pred.rows(); ++i)
+			{
+				for (std::size_t j = 0; j < pred.cols(); ++j)
+				{
+					float p = std::max(pred(i, j), 1e-15f); // Avoid log(0)
+					loss -= target(i, j) * std::log(p);
+				}
+			}
+			return loss / static_cast<float>(pred.rows());
+		}
+
 	}
 
 	const ActFn sigmoid_fn{ sigmoid, D_sigmoid };
