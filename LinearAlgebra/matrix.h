@@ -28,8 +28,8 @@ namespace LinearAlgebra
 		Matrix calculate(func_type func) const;
 		void set_random_normal(float mu, float sigma, std::mt19937& gen);
 		void set_random_uniform(float min, float max, std::mt19937& gen);
-		size_t rows() const { return rows_; }
-		size_t cols() const { return cols_; }
+		size_t rows() const { return rows_; }//行数
+		size_t cols() const { return cols_; }//列数
 		Matrix transpose() const;
 		Matrix hadamard(const Matrix& other) const;
 
