@@ -62,7 +62,7 @@ namespace MLP
 
 		void set_values(distribution_type dist_type, initialization_type init_type);
 		const Matrix& forward(const Matrix& input);
-		void backward(const Matrix& output, const Matrix& target, float learning_rate);
+		void backward(const Matrix& input, const Matrix& target, float learning_rate);
 		float loss(const Matrix& output, const Matrix& target, LossFN loss_fn) const;
 
 	private:

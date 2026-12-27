@@ -146,9 +146,16 @@ namespace MLP
 		return layers[num_layers - 1];
 	}
 
-	void mlp::backward(const Matrix& output, const Matrix& target, float learning_rate)
+	void mlp::backward(const Matrix& input, const Matrix& target, float learning_rate)
 	{
-
+		if (input.cols() != target.cols())
+		{
+			throw std::invalid_argument("Input dimensions do not match the target dimensions");
+		}
+		if (input.rows() != weights[0].cols())
+		{
+			throw std::invalid_argument("Input dimensions do not match the first layer's input size");
+		}
 	}
 
 	float mlp::loss(const Matrix& output, const Matrix& target, LossFN loss_fn) const
